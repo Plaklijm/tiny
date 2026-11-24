@@ -2,6 +2,7 @@
 
 #include "tiny_app.h"
 
+#include <algorithm>
 #include <raymath.h>
 #include <rlgl.h>
 #include <raygizmo.h>
@@ -11,6 +12,8 @@
 
 #include "tiny_experiment.hpp"
 #include "helper.hpp"
+
+#include "io.hpp"
 
 using namespace tiny;
 

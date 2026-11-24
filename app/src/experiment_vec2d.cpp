@@ -1,6 +1,8 @@
 #include "helper.hpp"
 #include "tiny_experiment.hpp"
 
+#include "io.hpp"
+
 using namespace tiny;
 
 class vector2_addition_experiment : public tiny_experiment
@@ -32,7 +34,7 @@ public:
 
         draw_vector_2d(m_origin_zero, result, RED);
         draw_text_2d("Va + Vb", result * .5f, RAYWHITE);
-        draw_text_2d(to_string(result).c_str(), result, RAYWHITE);
+        draw_text_2d(math::to_string(result).c_str(), result, RAYWHITE);
     }
 
     static tiny_experiment* create(experiment_context* context)
@@ -67,7 +69,7 @@ public:
 
         draw_vector_2d(m_origin_zero, result, RED);
         draw_text_2d("Va - Vb", result * 0.5f, RAYWHITE);
-        draw_text_2d(to_string(result).c_str(), result, RAYWHITE);
+        draw_text_2d(math::to_string(result).c_str(), result, RAYWHITE);
 
         draw_dotted_2d(b.position, a.position, YELLOW);
         draw_dotted_2d(a.position, result, YELLOW);
@@ -283,3 +285,52 @@ public:
 static int vector2_distance = register_experiment("vector2d", "vector2 distance",
                                                   experiment_type::TWO_DIMENSIONAL,
                                                   vector2_distance_experiment::create);
+
+class vector2_dot_experiment : public tiny_experiment
+{
+    draggable_point& a;
+    draggable_point& b;
+
+public:
+    explicit vector2_dot_experiment(experiment_context* context) : tiny_experiment(context),
+                                                                   a(add_point({-1.5f, -1.5f})),
+                                                                   b(add_point({7.5f, 7.5f}))
+    {
+    }
+
+    void draw() override
+    {
+        draw_vector_2d(m_origin_zero, a.position, PURPLE);
+        draw_vector_2d(m_origin_zero, b.position, GREEN);
+
+        math::vector2d projected = math::project(a.position, b.position);
+
+        draw_vector_2d(m_origin_zero, projected, RED);
+        draw_dotted_2d(projected, a.position, YELLOW);
+
+        draw_text_2d(std::format("dot: {:.2f}", math::dot(a.position, b.position)).c_str(), projected * .5f, RAYWHITE);
+        draw_angle_arc(m_origin_zero, a.position, b.position, 1.f, ORANGE);
+
+        const float theta = std::acos(math::clamp(math::dot(math::safe_normalize(a.position),
+                                                            math::safe_normalize(b.position)), -1.f, 1.f));
+
+        math::vector2d angle_bisect;
+        const auto mid = math::safe_normalize(a.position) + math::safe_normalize(b.position);
+        if (math::length_squared(mid) > 1e-6f)
+            angle_bisect = math::normalize(mid);
+        else
+            angle_bisect = math::perp(math::safe_normalize(a.position));
+
+        const math::vector2d label_pos = m_origin_zero + angle_bisect * 1.6f;
+        draw_text_2d(std::format("θ:{:.0f}°", theta * RAD2DEG).c_str(), label_pos, ORANGE);
+    }
+
+    static tiny_experiment* create(experiment_context* context)
+    {
+        return new vector2_dot_experiment(context);
+    }
+};
+
+static int vector2_dot = register_experiment("vector2d", "vector2 dot",
+                                             experiment_type::TWO_DIMENSIONAL,
+                                             vector2_dot_experiment::create);

@@ -1,11 +1,6 @@
 ﻿#pragma once
-
 #include <cmath>
-#include <concepts>
 #include <limits>
-#include <type_traits>
-
-#include "setup.hpp"
 #include "vec.hpp"
 
 namespace tiny::math
@@ -13,7 +8,7 @@ namespace tiny::math
     template <floating_point T>
     bool nearly_equal(T a, T b, std::type_identity_t<T> epsilon)
     {
-        return abs(a - b) <= epsilon;
+        return std::abs(a - b) <= epsilon;
     }
 
     template <length_t L, floating_point T>
@@ -45,6 +40,7 @@ namespace tiny::math
      * @param b The second vector
      * @return The dot product of a and b
      */
+    // TODO: visualization of Dot product, to understand the explanation better
     template <length_t L, arithmetic T>
     constexpr T dot(const vec<L, T>& a, const vec<L, T>& b)
     {
@@ -129,28 +125,6 @@ namespace tiny::math
 
         // fallback to if the vector is 0, it constructs a default vec
         return vec<L, T>{};
-    }
-
-    /* 
-     * @brief Normalizes the vector in place
-     * @see vec<L, T> normalize(const vec<L, T>& v)
-     * @param v Vector to normalize
-     */
-    template <length_t L, floating_point T>
-    void normalize_in_place(vec<L, T>& v)
-    {
-        v = normalize(v);
-    }
-
-    /* 
-     * @brief Safe normalizes the vector in place
-     * @see vec<L, T> safe_normalize(const vec<L, T>& v)
-     * @param v Vector to normalize
-     */
-    template <length_t L, floating_point T>
-    void safe_normalize_in_place(vec<L, T>& v)
-    {
-        v = safe_normalize(v);
     }
 
     /**
@@ -243,27 +217,17 @@ namespace tiny::math
     {
         return {-v.y, v.x};
     }
-
-    // cross
-    // floor
-    // ceil
-    // clamp
-    // round
-    // min
-    // max
-    // abs
-    // fmod
-    // trunc
-    // lerp
-    // smoothstep
-    // isnan
-    // isinf
-    // reflect
-    // project
-    // angle
-    // perp
-    // rotate
-    // move_towards
-    // radians/degree stuff
-    // wrappers for things like acos, tan, atan2, sqrtm pow, exp, log etc
+    
+    template <length_t L, floating_point T>
+    constexpr vec<L, T> project(const vec<L, T>& v, const vec<L, T>& onto)
+    {
+        return onto * dot(v, onto) / length_squared(onto);
+    }
+    
+    template <length_t L, floating_point T>
+    constexpr T angle(const vec<L, T>& a, const vec<L, T>& b)
+    {
+        const T c = dot(a, b) / (length(a) * length(b));
+        return std::acos(clamp(c, T{-1}, T{1}));
+    }
 }

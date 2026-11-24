@@ -2,13 +2,21 @@
 #include <raylib.h>
 #include <raymath.h>
 #include <cmath>
+#include <vector>
+
 #include "tiny_math.hpp"
 
 inline Font s_font{0};
 
 inline void InitFont()
 {
-    s_font = LoadFontEx("resources/dejavu-sans.book.ttf", 32, NULL, 0);
+    std::vector<int> codepoints;
+    for (int c = 32; c < 127; ++c) codepoints.push_back(c); // normal ASCII
+    codepoints.push_back(0x03B8); // θ
+    codepoints.push_back(0x00B0); // °
+
+    s_font = LoadFontEx("resources/dejavu-sans.book.ttf", 32, codepoints.data(),
+                        static_cast<int>(codepoints.size()));
 }
 
 inline void UnloadFont() { UnloadFont(s_font); }
@@ -85,6 +93,19 @@ inline void draw_cirlce(const tiny::math::vector2d& v, float r, Color color, boo
 inline void draw_text_2d(const char* text, const tiny::math::vector2d& pos, Color color)
 {
     DrawTextEx(s_font, text, to_world(to_raylib(pos)), .4f, .1f, color);
+}
+
+inline void draw_angle_arc(const tiny::math::vector2d& center, const tiny::math::vector2d& a,
+                           const tiny::math::vector2d& b, float radius, Color color)
+{
+    const float start = -std::atan2(a.y, a.x) * RAD2DEG;
+    const float delta = -std::atan2(tiny::math::cross_2d(a, b), tiny::math::dot(a, b)) * RAD2DEG;
+    const int segments = tiny::math::max(8, static_cast<int>(std::abs(delta) / 4.f));
+
+    constexpr float thickness = .1f;
+
+    DrawRing(to_raylib(center), radius - thickness * .5f, radius + thickness * .5f, start,
+             start + delta, segments, color);
 }
 
 constexpr float RADIUS_3D = .05f;

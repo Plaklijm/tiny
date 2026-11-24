@@ -1,10 +1,5 @@
 #pragma once
 #include <compare>
-#include <cstddef>
-#include <type_traits>
-#include <format>
-#include <string>
-#include <ostream>
 #include "setup.hpp"
 
 namespace tiny::math
@@ -142,20 +137,4 @@ namespace tiny::math
     constexpr vec<L, T> operator*(const std::type_identity_t<T> s, vec<L, T> v)    { return v *= s; }
     template <length_t L, arithmetic T>
     constexpr vec<L, T> operator/(vec<L, T> v, const std::type_identity_t<T> s)    { return v /= s; }
-    
-    template <length_t L, arithmetic T>
-    std::string to_string(const vec<L, T>& v)
-    {
-        std::string result = "(";
-        for (length_t i = 0; i < L; ++i)
-        {
-            if (i > 0) { result += ", "; } 
-            result += std::format("{:.2f}", v[i], 2);
-        }
-        result += ")";
-        return result;
-    }
-    
-    template <length_t L, arithmetic T>
-    std::ostream& operator<<(std::ostream& os, const vec<L, T>& v) { return os << to_string(v); }
 }

@@ -1,5 +1,7 @@
 #include "tiny_experiment.hpp"
 
+#include <algorithm>
+
 #include "helper.hpp"
 
 using namespace tiny;

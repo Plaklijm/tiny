@@ -19,6 +19,7 @@ int main()
     rlDisableBackfaceCulling();
     rlImGuiSetup(true);
     ChangeDirectory(GetApplicationDirectory());
+    
     InitFont();
     
     select_experiment(&s_context, s_context.experiment_index);
