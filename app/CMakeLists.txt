@@ -1,8 +1,11 @@
-add_library(app_lib OBJECT
-        src/experiment_vec2d.cpp
-        src/experiment_vec3d.cpp
-        src/tiny_app.cpp
-        src/tiny_experiment.cpp)
+file(GLOB_RECURSE APP_FILES CONFIGURE_DEPENDS
+        {CMAKE_CURRENT_SOURCE_DIR}/include/*.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
+list(FILTER APP_FILES EXCLUDE REGEX "/main\\.cpp$")
+
+add_library(app_lib OBJECT ${APP_FILES})
+
 target_include_directories(app_lib PUBLIC include)
 target_link_libraries(app_lib PUBLIC
         math
