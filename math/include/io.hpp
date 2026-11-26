@@ -33,12 +33,12 @@ namespace tiny::math
     }
     
     template <floating_point T>
-    std::string to_string(const quat<T>& v)
+    std::string to_string(const quat<T>& q)
     {
         std::string result = "{";
         for (length_t i = 0; i < 4; ++i) // we know a quat is always 4 long
         {
-            result += std::format("{:.2f}", v[i], 2);
+            result += std::format("{:.2f}", q[i], 2);
             if (i < 3) { result += ", "; }
         }
         result += "}";
@@ -49,4 +49,7 @@ namespace tiny::math
     
     template <length_t L, arithmetic T>
     std::ostream& operator<<(std::ostream& os, const mat<L, T>& m) { return os << to_string(m); }
+    
+    template <floating_point T>
+    std::ostream& operator<<(std::ostream& os, const quat<T>& q) { return os << to_string(q); }
 }
