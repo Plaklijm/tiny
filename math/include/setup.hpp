@@ -18,9 +18,9 @@ namespace tiny::math
         requires (L >= 2 && L <= 4)
     struct vec;
 
-    // Enforce support for every type of matrix, ranging from 2 to 4
-    template <length_t C, length_t R, arithmetic T>
-        requires ((C >= 2 && C <= 4) && (R >= 2 && R <= 4))
+    // Enforce support for every type of matrices, ranging from 2x2 to 4x4
+    template <length_t L, arithmetic T>
+        requires (L >= 2 && L <= 4)
     struct mat;
 
     // Quaternion is always a fixed size
