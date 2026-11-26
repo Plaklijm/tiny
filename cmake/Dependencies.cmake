@@ -1,6 +1,7 @@
 ﻿# All external dependencies live here, included once so every other target can link against them]
 
 include(FetchContent)
+set(FETCHCONTENT_UPDATES_DISCONNECTED ON CACHE BOOL "")
 
 # Catch2 - test framework
 FetchContent_Declare(catch2
@@ -36,7 +37,7 @@ FetchContent_Declare(rlimgui
 # raygizmo - gizmo support for raylib
 FetchContent_Declare(raygizmo
         GIT_REPOSITORY https://github.com/cloudofoz/raylib-gizmo.git
-        GIT_TAG main)
+        GIT_TAG cd1b8b1110d99dc2401fd708bc7ecc7b64aa23db)
 
 FetchContent_MakeAvailable(catch2 glm raylib imgui rlimgui raygizmo)
 
