@@ -38,5 +38,5 @@ namespace tiny::math
 
     // Quaternions definitions
     using quaternion = quat<float>;
-    using dquaternion = quat<double>; 
+    using dquaternion = quat<double>; // supported, but in general not needed
 }
