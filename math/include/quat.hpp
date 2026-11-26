@@ -11,7 +11,7 @@ namespace tiny::math
         T x{}, y{}, z{}, w{};
 
         constexpr quat() = default;
-        constexpr quat(const quat<T>& v) = default;
+        constexpr quat(const quat<T>& q) = default;
 
         constexpr explicit quat(T s) : x(s), y(s), z(s), w(s)
         {
@@ -51,7 +51,7 @@ namespace tiny::math
             }
         }
 
-        constexpr bool operator ==(const quat<T>& v) const = default;
-        constexpr auto operator <=>(const quat<T>& v) const = default;
+        constexpr bool operator ==(const quat<T>& q) const = default;
+        constexpr auto operator <=>(const quat<T>& q) const = default;
     };
 }
