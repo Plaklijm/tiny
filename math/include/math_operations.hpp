@@ -230,4 +230,14 @@ namespace tiny::math
         const T c = dot(a, b) / (length(a) * length(b));
         return std::acos(clamp(c, T{-1}, T{1}));
     }
+    
+    template <length_t L, floating_point T>
+    constexpr mat<L, T> transpose(const mat<L, T>& m)
+    {
+        mat<L, T> result;
+        for (length_t c = 0; c < L; ++c)
+            for (length_t r = 0; r < L; ++r)
+                result[r][c] = m[c][r];
+        return result;
+    }
 }
