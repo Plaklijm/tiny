@@ -13,8 +13,8 @@ namespace tiny::math
         std::string result = "{";
         for (length_t i = 0; i < L; ++i)
         {
-            if (i > 0) { result += ", "; }
             result += std::format("{:.2f}", v[i], 2);
+            if (i < L - 1) { result += ", "; }
         }
         result += "}";
         return result;
@@ -30,6 +30,18 @@ namespace tiny::math
             result += '\n';
         }
         return result;
+    }
+    
+    template <floating_point T>
+    std::string to_string(const quat<T>& v)
+    {
+        std::string result = "{";
+        for (length_t i = 0; i < 4; ++i) // we know a quat is always 4 long
+        {
+            result += std::format("{:.2f}", v[i], 2);
+            if (i < 3) { result += ", "; }
+        }
+        result += "}";
     }
 
     template <length_t L, arithmetic T>

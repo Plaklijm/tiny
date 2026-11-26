@@ -20,7 +20,7 @@ namespace tiny::math
                 type(T(0), s)
             }
         {
-        };
+        }
 
         constexpr mat(T x1, T y1,
                       T x2, T y2) :
@@ -29,7 +29,7 @@ namespace tiny::math
                 type(x2, y2)
             }
         {
-        };
+        }
 
         template <arithmetic X0, arithmetic Y0,
             arithmetic X1, arithmetic Y1>
@@ -40,7 +40,7 @@ namespace tiny::math
                 type(static_cast<T>(x1), static_cast<T>(y1))
             }
         {
-        };
+        }
 
         constexpr type& operator[](const length_t i) { return value[i]; }
         constexpr const type& operator[](const length_t i) const { return value[i]; }
@@ -65,7 +65,7 @@ namespace tiny::math
                 type(T(0), T(0), s)
             }
         {
-        };
+        }
 
         constexpr mat(T x0, T y0, T z0,
                       T x1, T y1, T z1,
@@ -76,7 +76,7 @@ namespace tiny::math
                 type(x2, y2, z2)
             }
         {
-        };
+        }
 
         template <arithmetic X0, arithmetic Y0, arithmetic Z0,
             arithmetic X1, arithmetic Y1, arithmetic Z1,
@@ -90,7 +90,7 @@ namespace tiny::math
                 type(static_cast<T>(x2), static_cast<T>(y2), static_cast<T>(z2))
             }
         {
-        };
+        }
 
         constexpr type& operator[](const length_t i) { return value[i]; }
         constexpr const type& operator[](const length_t i) const { return value[i]; }
@@ -116,7 +116,7 @@ namespace tiny::math
                 type(T(0), T(0), T(0), s)
             }
         {
-        };
+        }
 
         constexpr mat(T x0, T y0, T z0, T w0,
                       T x1, T y1, T z1, T w1,
@@ -129,7 +129,7 @@ namespace tiny::math
                 type(x3, y3, z3, w3)
             }
         {
-        };
+        }
 
         template <arithmetic X0, arithmetic Y0, arithmetic Z0, arithmetic W0,
             arithmetic X1, arithmetic Y1, arithmetic Z1, arithmetic W1,
@@ -146,7 +146,7 @@ namespace tiny::math
                 type(static_cast<T>(x3), static_cast<T>(y3), static_cast<T>(z3), static_cast<T>(w3))
             }
         {
-        };
+        }
 
         constexpr type& operator[](const length_t i) { return value[i]; }
         constexpr const type& operator[](const length_t i) const { return value[i]; }
