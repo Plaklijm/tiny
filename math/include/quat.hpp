@@ -1,19 +1,17 @@
 ﻿#pragma once
-
+#include <compare>
 #include "setup.hpp"
-#include "vec.hpp"
 
 namespace tiny::math
 {
     template <floating_point T>
-    struct quat<T>
+    struct quat
     {
         T x{}, y{}, z{}, w{};
 
         constexpr quat() = default;
-        constexpr quat(const quat<T>& q) = default;
 
-        constexpr explicit quat(T s) : x(s), y(s), z(s), w(s)
+        explicit constexpr quat(T s) : x(T{0}), y(T{0}), z(T{0}), w(s)
         {
         }
 
@@ -51,7 +49,7 @@ namespace tiny::math
             }
         }
 
-        constexpr bool operator ==(const quat<T>& q) const = default;
-        constexpr auto operator <=>(const quat<T>& q) const = default;
+        constexpr bool operator ==(const quat& q) const = default;
+        constexpr auto operator <=>(const quat& q) const = default;
     };
 }

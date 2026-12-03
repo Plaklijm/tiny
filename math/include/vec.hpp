@@ -10,7 +10,6 @@ namespace tiny::math
         T x{}, y{};
 
         constexpr vec() = default;
-        constexpr vec(const vec& v) = default;
 
         constexpr explicit vec(T scalar) : x(scalar), y(scalar)
         {
@@ -58,7 +57,6 @@ namespace tiny::math
         T x{}, y{}, z{};
 
         constexpr vec() = default;
-        constexpr vec(const vec& v) = default;
 
         constexpr explicit vec(T scalar) : x(scalar), y(scalar), z(scalar)
         {
@@ -109,7 +107,6 @@ namespace tiny::math
         T x{}, y{}, z{}, w{};
 
         constexpr vec() = default;
-        constexpr vec(const vec& v) = default;
 
         constexpr explicit vec(T s) : x(s), y(s), z(s), w(s)
         {
