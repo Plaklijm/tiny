@@ -40,7 +40,6 @@ namespace tiny::math
      * @param b The second vector
      * @return The dot product of a and b
      */
-    // TODO: visualization of Dot product, to understand the explanation better
     template <length_t L, arithmetic T>
     constexpr T dot(const vec<L, T>& a, const vec<L, T>& b)
     {
@@ -217,20 +216,26 @@ namespace tiny::math
     {
         return {-v.y, v.x};
     }
-    
+
     template <length_t L, floating_point T>
     constexpr vec<L, T> project(const vec<L, T>& v, const vec<L, T>& onto)
     {
         return onto * dot(v, onto) / length_squared(onto);
     }
-    
+
     template <length_t L, floating_point T>
     constexpr T angle(const vec<L, T>& a, const vec<L, T>& b)
     {
         const T c = dot(a, b) / (length(a) * length(b));
         return std::acos(clamp(c, T{-1}, T{1}));
     }
-    
+
+    template <math_type T>
+    constexpr T identity()
+    {
+        return T{1};
+    }
+
     template <length_t L, floating_point T>
     constexpr mat<L, T> transpose(const mat<L, T>& m)
     {
@@ -239,5 +244,14 @@ namespace tiny::math
             for (length_t r = 0; r < L; ++r)
                 result[r][c] = m[c][r];
         return result;
+    }
+
+    template <floating_point T>
+    constexpr mat<2, T> rotation(const T angle)
+    {
+        return mat<2, T>{
+            std::cos(angle), -std::sin(angle),
+            std::sin(angle), std::cos(angle)
+        };
     }
 }

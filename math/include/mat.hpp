@@ -15,12 +15,11 @@ namespace tiny::math
 
     public:
         constexpr mat() = default;
-        constexpr mat(const mat& v) = default;
 
-        constexpr explicit mat(T s) :
+        explicit constexpr mat(T s) :
             m_col{
-                type(s, T(0)),
-                type(T(0), s)
+                type(T{s}, 0),
+                type(0, T{s})
             }
         {
         }
@@ -70,13 +69,12 @@ namespace tiny::math
 
     public:
         constexpr mat() = default;
-        constexpr mat(const mat& v) = default;
 
-        constexpr explicit mat(T s) :
+        explicit constexpr mat(T s) :
             m_col{
-                type(s, T(0), T(0)),
-                type(T(0), s, T(0)),
-                type(T(0), T(0), s)
+                type(T{s}, 0, 0),
+                type(0, T{s}, 0),
+                type(0, 0, T{s}),
             }
         {
         }
@@ -133,14 +131,13 @@ namespace tiny::math
 
     public:
         constexpr mat() = default;
-        constexpr mat(const mat& v) = default;
 
-        constexpr explicit mat(T s) :
+        explicit constexpr mat(T s) :
             m_col{
-                type(s, T(0), T(0), T(0)),
-                type(T(0), s, T(0), T(0)),
-                type(T(0), T(0), s, T(0)),
-                type(T(0), T(0), T(0), s)
+                type(T{s}, 0, 0, 0),
+                type(0, T{s}, 0, 0),
+                type(0, 0, T{s}, 0),
+                type(0, 0, 0, T{s}),
             }
         {
         }
