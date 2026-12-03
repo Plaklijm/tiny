@@ -73,6 +73,7 @@ private:
     Vector2 sensitivity{.001f, .001f};
     int m_point_index = -1;
     bool m_is_camera_active = false;
+    bool m_camera_orbital = false;
     bool m_draw_vertical_grid = false;
     bool m_show_inspector = false;
     const float sphere_radius = .15f;

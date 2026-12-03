@@ -234,6 +234,18 @@ tiny_app_3d::tiny_app_3d()
 
 void tiny_app_3d::update_camera()
 {
+    if (IsKeyPressed(KEY_O))
+    {
+        m_camera_orbital = !m_camera_orbital;
+    }
+
+    if (m_camera_orbital)
+    {
+        m_camera.target = {0.f,0.f,0.f};
+        UpdateCamera(&m_camera, CAMERA_ORBITAL);
+    }
+        
+    
     if (IsKeyPressed(KEY_C))
     {
         m_is_camera_active = !m_is_camera_active;
@@ -251,7 +263,7 @@ void tiny_app_3d::update_camera()
     float forward_back = static_cast<float>(IsKeyDown(KEY_W) - IsKeyDown(KEY_S));
     float up_down = static_cast<float>(IsKeyDown(KEY_E) - IsKeyDown(KEY_Q));
 
-    float speed = (IsKeyDown(KEY_LEFT_SHIFT) ? 15.f : 7.5f) * GetFrameTime();
+    float speed = (IsKeyDown(KEY_LEFT_SHIFT) ? 35.f : 7.5f) * GetFrameTime();
 
     Vector3 forward = {sinf(look_rotation.x), 0.0f, -cosf(look_rotation.x)};
     Vector3 right = {cosf(look_rotation.x), 0.0f, sinf(look_rotation.x)};
@@ -279,10 +291,12 @@ void tiny_app_3d::draw(experiment_context& context)
 {
     auto& points = context.experiment->get_points_3d();
 
-    BeginMode3D(m_camera);
-    context.experiment->draw();
+    draw_grid_labels();
 
+    BeginMode3D(m_camera);
     draw_grid();
+
+    context.experiment->draw();
 
     bool gizmo_active = false;
     if (m_point_index >= 0)
@@ -326,7 +340,6 @@ void tiny_app_3d::draw(experiment_context& context)
         }
     }
 
-    draw_grid_labels();
     draw_point_labels(context);
 }
 
@@ -337,7 +350,7 @@ void tiny_app_3d::draw_ui(experiment_context* context)
 
     if (IsKeyPressed(KEY_I))
         m_show_inspector = !m_show_inspector;
-    
+
     if (m_show_inspector)
         draw_inspector();
 }
