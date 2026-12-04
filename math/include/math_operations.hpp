@@ -250,8 +250,8 @@ namespace tiny::math
     constexpr mat<2, T> rotation(const T angle)
     {
         return mat<2, T>{
-            std::cos(angle), -std::sin(angle),
-            std::sin(angle), std::cos(angle)
+            std::cos(angle), std::sin(angle),
+            -std::sin(angle), std::cos(angle)
         };
     }
 }

@@ -12,7 +12,7 @@ class matrix22_transformation_experiment : public tiny_experiment
 {
     draggable_point& a;
     draggable_point& b;
-
+    
     math::matrix2x2 matrix;
 
     Texture2D texture;
@@ -71,10 +71,10 @@ public:
             ImGui::TableNextColumn();
             ImGui::Text("%6.2f", matrix[0][0]);
             ImGui::TableNextColumn();
-            ImGui::Text("%6.2f", matrix[0][1]);
+            ImGui::Text("%6.2f", matrix[1][0]);
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
-            ImGui::Text("%6.2f", matrix[1][0]);
+            ImGui::Text("%6.2f", matrix[0][1]);
             ImGui::TableNextColumn();
             ImGui::Text("%6.2f", matrix[1][1]);
             ImGui::EndTable();
@@ -124,6 +124,8 @@ public:
 
         draw_dotted_2d(matrix[0], matrix[0] + matrix[1], YELLOW);
         draw_dotted_2d(matrix[1], matrix[0] + matrix[1], YELLOW);
+        
+        std::cout << matrix << std::endl;
     }
 
     void draw_screen(std::variant<Camera2D, Camera3D> camera) override
@@ -153,10 +155,10 @@ public:
             ImGui::TableNextColumn();
             ImGui::Text("%6.2f", matrix[0][0]);
             ImGui::TableNextColumn();
-            ImGui::Text("%6.2f", matrix[0][1]);
+            ImGui::Text("%6.2f", matrix[1][0]);
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
-            ImGui::Text("%6.2f", matrix[1][0]);
+            ImGui::Text("%6.2f", matrix[0][1]);
             ImGui::TableNextColumn();
             ImGui::Text("%6.2f", matrix[1][1]);
             ImGui::EndTable();
