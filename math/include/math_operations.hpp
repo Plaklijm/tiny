@@ -1,7 +1,9 @@
 ﻿#pragma once
+#include <cfloat>
 #include <cmath>
 #include <limits>
 #include "vec.hpp"
+#include "mat.hpp"
 
 namespace tiny::math
 {
@@ -126,6 +128,12 @@ namespace tiny::math
         return vec<L, T>{};
     }
 
+    template <length_t L, floating_point T>
+    constexpr bool is_normalized(const vec<L, T>& v)
+    {
+        return std::abs(length_squared(v) - T{1}) <= FLT_EPSILON;
+    }
+
     /**
      * @brief Calculate the squared distance between two points
      * 
@@ -247,11 +255,64 @@ namespace tiny::math
     }
 
     template <floating_point T>
-    constexpr mat<2, T> rotation(const T angle)
+    mat<2, T> rotation(const T angle)
     {
         return mat<2, T>{
             std::cos(angle), std::sin(angle),
             -std::sin(angle), std::cos(angle)
+        };
+    }
+
+    template <floating_point T>
+    mat<3, T> rotation_x(const T angle)
+    {
+        return mat<3, T>{
+            1, 0, 0,
+            0, std::cos(angle), std::sin(angle),
+            0, -std::sin(angle), std::cos(angle)
+        };
+    }
+
+
+    template <floating_point T>
+    mat<3, T> rotation_y(const T angle)
+    {
+        return mat<3, T>{
+            std::cos(angle), 0, -std::sin(angle),
+            0, 1, 0,
+            std::sin(angle), 0, std::cos(angle)
+        };
+    }
+
+
+    template <floating_point T>
+    mat<3, T> rotation_z(const T angle)
+    {
+        return mat<3, T>{
+            std::cos(angle), std::sin(angle), 0,
+            -std::sin(angle), std::cos(angle), 0,
+            0, 0, 1
+        };
+    }
+
+    template <floating_point T>
+    mat<3, T> rotation(const vec<3, T>& axis, const T angle)
+    {
+        // precompute values
+        const auto c = std::cos(angle);
+        const auto s = std::sin(angle);
+        const auto c1 = 1 - c;
+
+        return mat<3, T>{
+            axis.x * axis.x * c1 + c,
+            axis.x * axis.y * c1 + axis.z * s,
+            axis.x * axis.z * c1 - axis.y * s,
+            axis.x * axis.y * c1 - axis.z * s,
+            axis.y * axis.y * c1 + c,
+            axis.y * axis.z * c1 + axis.x * s,
+            axis.x * axis.z * c1 + axis.y * s,
+            axis.y * axis.z * c1 - axis.x * s,
+            axis.z * axis.z * c1 + c
         };
     }
 }
