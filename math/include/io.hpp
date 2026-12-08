@@ -27,11 +27,20 @@ namespace tiny::math
     std::string to_string(const mat<L, T>& m)
     {
         std::string result;
-        for (length_t i = 0; i < L; ++i)
+        for (length_t r = 0; r < L; ++r)
         {
-            result += to_string(m[i]);
-            result += '\n';
+            result += "{";
+            for (length_t c = 0; c < L; ++c)
+            {
+                if constexpr (std::floating_point<T>)
+                    std::format_to(std::back_inserter(result), "{:.2f}", m[c][r]);
+                else
+                    std::format_to(std::back_inserter(result), "{}", m[c][r]);
+                if (c < L - 1) { result += ", "; }
+            }
+            result += "}\n";
         }
+        result += '\n';
         return result;
     }
 

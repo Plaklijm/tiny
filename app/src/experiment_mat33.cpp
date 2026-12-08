@@ -81,6 +81,8 @@ public:
     {
         const math::matrix3x3& matrix{a.position, b.position, c.position};
       
+        printf(math::to_string(matrix).c_str());
+        
         constexpr ImGuiWindowFlags flags =
             ImGuiWindowFlags_NoDecoration |
             ImGuiWindowFlags_AlwaysAutoResize |
@@ -106,21 +108,21 @@ public:
             ImGui::TableNextColumn();
             ImGui::Text("%6.2f", matrix[0][0]);
             ImGui::TableNextColumn();
-            ImGui::Text("%6.2f", matrix[0][1]);
+            ImGui::Text("%6.2f", matrix[1][0]);
             ImGui::TableNextColumn();
-            ImGui::Text("%6.2f", matrix[0][2]);
+            ImGui::Text("%6.2f", matrix[2][0]);
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
-            ImGui::Text("%6.2f", matrix[1][0]);
+            ImGui::Text("%6.2f", matrix[0][1]);
             ImGui::TableNextColumn();
             ImGui::Text("%6.2f", matrix[1][1]);
             ImGui::TableNextColumn();
-            ImGui::Text("%6.2f", matrix[1][2]);
+            ImGui::Text("%6.2f", matrix[2][1]);
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
-            ImGui::Text("%6.2f", matrix[2][0]);
+            ImGui::Text("%6.2f", matrix[0][2]);
             ImGui::TableNextColumn();
-            ImGui::Text("%6.2f", matrix[2][1]);
+            ImGui::Text("%6.2f", matrix[1][2]);
             ImGui::TableNextColumn();
             ImGui::Text("%6.2f", matrix[2][2]);
             ImGui::EndTable();
