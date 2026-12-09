@@ -4,6 +4,7 @@
 #include <cmath>
 #include <vector>
 
+#include "geometric.hpp"
 #include "rlgl.h"
 #include "tiny_math.hpp"
 
@@ -116,12 +117,33 @@ inline void draw_texture_parallelogram(const Texture2D& tex, const tiny::math::v
     rlEnableBackfaceCulling();
 }
 
-inline void draw_cirlce(const tiny::math::vector2d& v, const float r, const Color color, const bool fill = true)
+inline void draw_circle(const tiny::math::vector2d& v, const float r, const Color color, const bool fill = true)
 {
     if (fill)
-        DrawCircleV(to_raylib(v), r, color);
+        DrawCircleV(to_world(to_raylib(v)), r, color);
     else
-        DrawCircleLinesV(to_raylib(v), r, color);
+        DrawCircleLinesV(to_world(to_raylib(v)), r, color);
+}
+
+inline void draw_aabb_2d(const tiny::math::aabb2d& aabb, const Color color, const bool fill = true)
+{
+    const auto world_min = to_world(aabb.min);
+    const auto world_max = to_world(aabb.max);
+
+    // height is flipped, because raylib has -y up
+    Rectangle rect{world_min.x, world_max.y, world_max.x - world_min.x, world_min.y - world_max.y};
+    if (fill)
+        DrawRectangleRec(rect, color);
+    else
+        DrawRectangleLinesEx(rect, .05f, color);
+}
+
+inline void draw_measure_2d(const tiny::math::vector2d& from, const tiny::math::vector2d& to,
+                            const tiny::math::vector2d& tick, const Color color)
+{
+    draw_line_2d(from, to, color);
+    draw_line_2d(from - tick, from + tick, color);
+    draw_line_2d(to - tick, to + tick, color);
 }
 
 inline void draw_text_2d(const char* text, const tiny::math::vector2d& pos, const Color color)
@@ -140,6 +162,39 @@ inline void draw_angle_arc(const tiny::math::vector2d& center, const tiny::math:
 
     DrawRing(to_raylib(center), radius - thickness * .5f, radius + thickness * .5f, start,
              start + delta, segments, color);
+}
+
+// Draws the projection of both boxes onto one axis (0 = X, 1 = Y):
+// two parallel line segments, plus the gap as a yellow dotted line if there is one.
+static void draw_projection(const tiny::math::aabb2d& a, const tiny::math::aabb2d& b,
+                            int axis, float line_pos, float spacing)
+{
+    // Turns "position along the axis" + "position across it" into a 2D point.
+    // For the X axis the segments are horizontal, for Y they're vertical.
+    auto point = [axis](float along, float across)
+    {
+        return axis == 0 ? tiny::math::vector2d{along, across} : tiny::math::vector2d{across, along};
+    };
+
+    const float a_min = a.min[axis], a_max = a.max[axis];
+    const float b_min = b.min[axis], b_max = b.max[axis];
+
+    const bool gap = a_max < b_min || a_min > b_max;
+    const Color color = gap ? RED : GREEN;
+
+    // Interval of a, and interval of b a little beside it
+    draw_line_2d(point(a_min, line_pos), point(a_max, line_pos), color);
+    draw_line_2d(point(b_min, line_pos - spacing), point(b_max, line_pos - spacing), color);
+
+    if (gap)
+    {
+        // Gap runs from the end of the first interval to the start of the second
+        const bool a_first = a_max < b_min;
+        const float gap_start = a_first ? a_max : b_max;
+        const float gap_end = a_first ? b_min : a_min;
+        const float mid = line_pos - spacing * .5f;
+        draw_dotted_2d(point(gap_start, mid), point(gap_end, mid), YELLOW);
+    }
 }
 
 constexpr float RADIUS_3D = .05f;

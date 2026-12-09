@@ -4,7 +4,7 @@
 
 namespace tiny::math
 {
-    template <arithmetic T>
+    template <scalar T>
     struct vec<2, T>
     {
         T x{}, y{};
@@ -51,7 +51,7 @@ namespace tiny::math
         constexpr auto operator<=>(const vec&) const = default;
     };
 
-    template <arithmetic T>
+    template <scalar T>
     struct vec<3, T>
     {
         T x{}, y{}, z{};
@@ -101,7 +101,7 @@ namespace tiny::math
     };
 
 
-    template <arithmetic T>
+    template <scalar T>
     struct vec<4, T>
     {
         T x{}, y{}, z{}, w{};
@@ -153,53 +153,53 @@ namespace tiny::math
         constexpr auto operator<=>(const vec&) const = default;
     };
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T>& operator+=(vec<L, T>& a, const vec<L, T>& b)
     {
         for (length_t i = 0; i < L; ++i) a[i] += b[i];
         return a;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T>& operator-=(vec<L, T>& a, const vec<L, T>& b)
     {
         for (length_t i = 0; i < L; ++i) a[i] -= b[i];
         return a;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T>& operator*=(vec<L, T>& v, const std::type_identity_t<T> s)
     {
         for (length_t i = 0; i < L; ++i) v[i] *= s;
         return v;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T>& operator/=(vec<L, T>& v, const std::type_identity_t<T> s)
     {
         for (length_t i = 0; i < L; ++i) v[i] /= s;
         return v;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T> operator+(vec<L, T> a, const vec<L, T>& b) { return a += b; }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T> operator-(vec<L, T> a, const vec<L, T>& b) { return a -= b; }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T> operator-(vec<L, T> v)
     {
         for (length_t i = 0; i < L; ++i) v[i] = -v[i];
         return v;
     } // negate vector
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T> operator*(vec<L, T> v, const std::type_identity_t<T> s) { return v *= s; }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T> operator*(const std::type_identity_t<T> s, vec<L, T> v) { return v *= s; }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T> operator/(vec<L, T> v, const std::type_identity_t<T> s) { return v /= s; }
 }

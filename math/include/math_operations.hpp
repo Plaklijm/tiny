@@ -7,13 +7,13 @@
 
 namespace tiny::math
 {
-    template <floating_point T>
+    template <real T>
     bool nearly_equal(T a, T b, std::type_identity_t<T> epsilon)
     {
         return std::abs(a - b) <= epsilon;
     }
 
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
     bool nearly_equal(const vec<L, T>& a, const vec<L, T>& b, std::type_identity_t<T> epsilon)
     {
         for (length_t i = 0; i < L; ++i)
@@ -42,7 +42,7 @@ namespace tiny::math
      * @param b The second vector
      * @return The dot product of a and b
      */
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr T dot(const vec<L, T>& a, const vec<L, T>& b)
     {
         T result{};
@@ -63,7 +63,7 @@ namespace tiny::math
      * @param v The vector
      * @return The squared magnitude of the vector
      */
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr T length_squared(const vec<L, T>& v)
     {
         return dot(v, v);
@@ -79,7 +79,7 @@ namespace tiny::math
      * @param v The vector
      * @return The magnitude of the vector
      */
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
     T length(const vec<L, T>& v)
     {
         return std::sqrt(length_squared(v));
@@ -99,7 +99,7 @@ namespace tiny::math
      * @param v Vector to normalize
      * @return A unit vector with the same direction as v
      */
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
     vec<L, T> normalize(const vec<L, T>& v) { return v / length(v); }
 
     /**
@@ -115,7 +115,7 @@ namespace tiny::math
      * @param v Vector to safely normalize
      * @return A unit vector with the same direction as v, or a zero vector if v has (near-)zero length
      */
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
     vec<L, T> safe_normalize(const vec<L, T>& v)
     {
         const auto l = length(v);
@@ -128,7 +128,7 @@ namespace tiny::math
         return vec<L, T>{};
     }
 
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
     constexpr bool is_normalized(const vec<L, T>& v)
     {
         return std::abs(length_squared(v) - T{1}) <= FLT_EPSILON;
@@ -147,7 +147,7 @@ namespace tiny::math
      * @param b The second point
      * @return The squared distance between a and b
      */
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr T distance_squared(const vec<L, T>& a, const vec<L, T>& b)
     {
         return length_squared(b - a);
@@ -165,7 +165,7 @@ namespace tiny::math
      * @param b The second point
      * @return The distance between a and b
      */
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
     T distance(const vec<L, T>& a, const vec<L, T>& b)
     {
         return length(b - a);
@@ -177,7 +177,7 @@ namespace tiny::math
      * @param b 
      * @return 
      */
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
         requires (L == 3)
     constexpr vec<L, T> cross(const vec<L, T>& a, const vec<L, T>& b)
     {
@@ -194,7 +194,7 @@ namespace tiny::math
      * @param b 
      * @return 
      */
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
         requires (L == 4)
     constexpr vec<L, T> cross(const vec<L, T>& a, const vec<L, T>& b)
     {
@@ -212,26 +212,26 @@ namespace tiny::math
      * @param b 
      * @return 
      */
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
         requires (L == 2)
     constexpr T cross_2d(const vec<L, T>& a, const vec<L, T>& b)
     {
         return a.x * b.y - a.y * b.x;
     }
 
-    template <floating_point T>
+    template <scalar T>
     constexpr vec<2, T> perp(const vec<2, T>& v)
     {
         return {-v.y, v.x};
     }
 
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
     constexpr vec<L, T> project(const vec<L, T>& v, const vec<L, T>& onto)
     {
         return onto * dot(v, onto) / length_squared(onto);
     }
 
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
     constexpr T angle(const vec<L, T>& a, const vec<L, T>& b)
     {
         const T c = dot(a, b) / (length(a) * length(b));
@@ -244,7 +244,7 @@ namespace tiny::math
         return T{1};
     }
 
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
     constexpr mat<L, T> transpose(const mat<L, T>& m)
     {
         mat<L, T> result;
@@ -254,7 +254,7 @@ namespace tiny::math
         return result;
     }
 
-    template <floating_point T>
+    template <real T>
     mat<2, T> rotation(const T angle)
     {
         return mat<2, T>{
@@ -263,7 +263,7 @@ namespace tiny::math
         };
     }
 
-    template <floating_point T>
+    template <real T>
     mat<3, T> rotation_x(const T angle)
     {
         return mat<3, T>{
@@ -274,7 +274,7 @@ namespace tiny::math
     }
 
 
-    template <floating_point T>
+    template <real T>
     mat<3, T> rotation_y(const T angle)
     {
         return mat<3, T>{
@@ -285,7 +285,7 @@ namespace tiny::math
     }
 
 
-    template <floating_point T>
+    template <real T>
     mat<3, T> rotation_z(const T angle)
     {
         return mat<3, T>{
@@ -295,7 +295,7 @@ namespace tiny::math
         };
     }
 
-    template <floating_point T>
+    template <real T>
     mat<3, T> rotation(const vec<3, T>& axis, const T angle)
     {
         // precompute values

@@ -81,7 +81,7 @@ public:
     {
         const math::matrix3x3& matrix{a.position, b.position, c.position};
 
-        printf(math::to_string(matrix).c_str());
+        printf("%s", math::to_string(matrix).c_str());
 
         constexpr ImGuiWindowFlags flags =
             ImGuiWindowFlags_NoDecoration |

@@ -6,7 +6,7 @@
 // Definition of a Column major square matrix
 namespace tiny::math
 {
-    template <arithmetic T>
+    template <scalar T>
     struct mat<2, T>
     {
     private:
@@ -42,8 +42,8 @@ namespace tiny::math
         {
         }
 
-        template <arithmetic X0, arithmetic Y0,
-            arithmetic X1, arithmetic Y1>
+        template <scalar X0, scalar Y0,
+            scalar X1, scalar Y1>
         constexpr mat(X0 x0, Y0 y0,
                       X1 x1, Y1 y1) :
             m_col{
@@ -60,7 +60,7 @@ namespace tiny::math
         constexpr auto operator<=>(const mat&) const = default;
     };
 
-    template <arithmetic T>
+    template <scalar T>
     struct mat<3, T>
     {
     private:
@@ -101,9 +101,9 @@ namespace tiny::math
         {
         }
 
-        template <arithmetic X0, arithmetic Y0, arithmetic Z0,
-            arithmetic X1, arithmetic Y1, arithmetic Z1,
-            arithmetic X2, arithmetic Y2, arithmetic Z2>
+        template <scalar X0, scalar Y0, scalar Z0,
+            scalar X1, scalar Y1, scalar Z1,
+            scalar X2, scalar Y2, scalar Z2>
         constexpr mat(X0 x0, Y0 y0, Z0 z0,
                       X1 x1, Y1 y1, Z1 z1,
                       X2 x2, Y2 y2, Z2 z2) :
@@ -122,7 +122,7 @@ namespace tiny::math
         constexpr auto operator<=>(const mat&) const = default;
     };
 
-    template <arithmetic T>
+    template <scalar T>
     struct mat<4, T>
     {
     private:
@@ -168,10 +168,10 @@ namespace tiny::math
         {
         }
 
-        template <arithmetic X0, arithmetic Y0, arithmetic Z0, arithmetic W0,
-            arithmetic X1, arithmetic Y1, arithmetic Z1, arithmetic W1,
-            arithmetic X2, arithmetic Y2, arithmetic Z2, arithmetic W2,
-            arithmetic X3, arithmetic Y3, arithmetic Z3, arithmetic W3>
+        template <scalar X0, scalar Y0, scalar Z0, scalar W0,
+            scalar X1, scalar Y1, scalar Z1, scalar W1,
+            scalar X2, scalar Y2, scalar Z2, scalar W2,
+            scalar X3, scalar Y3, scalar Z3, scalar W3>
         constexpr mat(X0 x0, Y0 y0, Z0 z0, W0 w0,
                       X1 x1, Y1 y1, Z1 z1, W1 w1,
                       X2 x2, Y2 y2, Z2 z2, W2 w2,
@@ -192,41 +192,41 @@ namespace tiny::math
         constexpr auto operator<=>(const mat&) const = default;
     };
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T>& operator+=(mat<L, T>& a, const mat<L, T>& b)
     {
         for (length_t l = 0; l < L; ++l) a[l] += b[l];
         return a;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T> operator+(mat<L, T> a, const mat<L, T>& b) { return a += b; }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T>& operator-=(mat<L, T>& a, const mat<L, T>& b)
     {
         for (length_t l = 0; l < L; ++l) a[l] -= b[l];
         return a;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T> operator-(mat<L, T> a, const mat<L, T>& b) { return a -= b; }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T> operator-(mat<L, T> m)
     {
         for (length_t l = 0; l < L; ++l) m[l] = -m[l];
         return m;
     } // negate matrix
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T>& operator*=(mat<L, T>& m, const std::type_identity_t<T> s)
     {
         for (length_t l = 0; l < L; ++l) m[l] *= s;
         return m;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T> operator*(const mat<L, T>& a, const mat<L, T>& b)
     {
         mat<L, T> result;
@@ -240,7 +240,7 @@ namespace tiny::math
         return result;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr vec<L, T> operator*(const mat<L, T>& m, const vec<L, T>& v)
     {
         vec<L, T> result;
@@ -254,19 +254,19 @@ namespace tiny::math
         return result;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T>& operator*=(mat<L, T>& a, const mat<L, T>& b)
     {
         return a = a * b;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T> operator*(mat<L, T> m, const std::type_identity_t<T> s) { return m *= s; }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T> operator*(const std::type_identity_t<T> s, mat<L, T> m) { return m *= s; }
 
-    template <length_t L, floating_point T>
+    template <length_t L, real T>
     constexpr mat<L, T>& operator/=(mat<L, T>& m, const std::type_identity_t<T> s)
     {
         T div = T(1) / s;
@@ -275,7 +275,7 @@ namespace tiny::math
         return m;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     constexpr mat<L, T> operator/(mat<L, T> m, const std::type_identity_t<T> s)
     {
         return m /= s;

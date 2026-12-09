@@ -7,7 +7,7 @@
 
 namespace tiny::math
 {
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     std::string to_string(const vec<L, T>& v)
     {
         std::string result = "{";
@@ -23,7 +23,7 @@ namespace tiny::math
         return result;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     std::string to_string(const mat<L, T>& m)
     {
         std::string result;
@@ -44,7 +44,7 @@ namespace tiny::math
         return result;
     }
 
-    template <floating_point T>
+    template <real T>
     std::string to_string(const quat<T>& q)
     {
         std::string result = "{";
@@ -57,12 +57,12 @@ namespace tiny::math
         return result;
     }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     std::ostream& operator<<(std::ostream& os, const vec<L, T>& v) { return os << to_string(v); }
 
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
     std::ostream& operator<<(std::ostream& os, const mat<L, T>& m) { return os << to_string(m); }
 
-    template <floating_point T>
+    template <real T>
     std::ostream& operator<<(std::ostream& os, const quat<T>& q) { return os << to_string(q); }
 }

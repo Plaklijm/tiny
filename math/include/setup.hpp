@@ -5,37 +5,44 @@
 
 namespace tiny::math
 {
-    // C++20 concept, to make sure template type can only be occupied by arithmetic types
-    template <typename T>
-    concept arithmetic = std::is_arithmetic_v<T>;
+    template <typename T, typename... Us>
+    concept one_of = (std::same_as<std::remove_cv_t<T>, Us> || ...);
 
-    // Some operations require a floating point to work, enforce it through this
+    // Have an integer type, excludes bool and character types
     template <typename T>
-    concept floating_point = std::floating_point<T>;
+    concept integer = std::integral<T> && !one_of<T, bool, char, wchar_t, char8_t, char16_t, char32_t>;
+
+    // the std one checks for floating points
+    template <typename T>
+    concept real = std::floating_point<T>;
+
+    // define a scalar, this is anything of a math type on which operations can happen
+    template <typename T>
+    concept scalar = (real<T> || integer<T>) && std::same_as<T, std::remove_cv_t<T>>;
 
     using length_t = std::size_t;
 
     // Enforce support for vec 2, 3, 4
-    template <length_t L, arithmetic T>
+    template <length_t L, scalar T>
         requires (L >= 2 && L <= 4)
     struct vec;
 
     // Enforce support for every type of square matrices, ranging from 2x2 to 4x4
-    template <length_t L, arithmetic T>
+    template <length_t L, real T>
         requires (L >= 2 && L <= 4)
     struct mat;
 
     // Quaternion is always a fixed size, under the hood it's a vec4 with fancy math
-    template <floating_point T>
+    template <real T>
     struct quat;
 
     template <typename T>
     inline constexpr bool is_math_type_impl = false;
-    template <length_t L, typename T>
+    template <length_t L, real T>
     inline constexpr bool is_math_type_impl<mat<L, T>> = true;
-    template <length_t L, typename T>
+    template <length_t L, scalar T>
     inline constexpr bool is_math_type_impl<vec<L, T>> = true;
-    template <typename T>
+    template <real T>
     inline constexpr bool is_math_type_impl<quat<T>> = true;
 
     // std::remove_cvref_t removes references and top level qualifiers (const, volatile), so const& are recognized

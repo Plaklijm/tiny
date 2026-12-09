@@ -4,7 +4,7 @@
 
 namespace tiny::math
 {
-    template <floating_point T>
+    template <real T>
     struct quat
     {
         T x{}, y{}, z{}, w{};

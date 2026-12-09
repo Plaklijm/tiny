@@ -203,7 +203,7 @@ public:
 
         const auto offset = math::vector2d(0.f, 1.f);
 
-        const auto dir = math::normalize(b.position - a.position);
+        const auto dir = math::safe_normalize(b.position - a.position);
         draw_line_2d(a.position + offset, (a.position + dir * result) + offset, PURPLE);
         draw_line_2d(a.position + (offset * .75f), a.position + (offset * 1.25f), PURPLE);
         draw_line_2d((a.position + dir * result) + (offset * .75f), (a.position + dir * result) + (offset * 1.25f),
@@ -237,7 +237,7 @@ public:
         draw_vector_2d(m_origin_zero, a.position, BLUE);
         draw_vector_2d(m_origin_zero, result, GREEN);
 
-        draw_cirlce(m_origin_zero, 1.f, ColorAlpha(RED, .75f), false);
+        draw_circle(m_origin_zero, 1.f, ColorAlpha(RED, .75f), false);
 
         draw_text_2d("v", result * .5f, RAYWHITE);
     }
